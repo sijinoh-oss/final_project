@@ -1,0 +1,382 @@
+/* ==========================================================================
+   [1. 색상 및 테마 변수 설정]
+   - 아래 색상 코드만 수정하면 페이지 전체의 테마 색상이 한 번에 바뀝니다.
+   ========================================================================== */
+:root {
+    --deep-navy: #101D3D;        /* 전체 배경 및 어두운 기본 영역 */
+    --mid-navy: #172B56;         /* 그라데이션 중간 톤의 네이비 */
+    --deep-blue: #244A80;        /* 카드 배경 및 보조 영역 */
+    --soft-blue: #6395D9;        /* 버튼 및 주요 강조 요소 */
+    --sky-blue: #C5DDF8;         /* 아이콘, 구분선, 뱃지, 호버 시 밝은 강조색 */
+    --ice-blue: #F0F6FF;         /* 제목 및 본문 텍스트 (가독성 확보) */
+    --muted-ice: #C8DCF5;        /* 부제목이나 보조 설명 텍스트 */
+}
+
+/* ==========================================================================
+   [2. 기본 초기화 및 배경 스타일]
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Malgun Gothic', sans-serif;
+    color: var(--ice-blue);
+    /* 짙은 네이비에서 푸른빛으로 자연스럽게 이어지는 배경 그라데이션 (보라/분홍 배제) */
+    background: linear-gradient(135deg, #0B142C 0%, var(--deep-navy) 45%, #1A3A6E 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    line-height: 1.65;
+    letter-spacing: 0.02em; /* 세련된 느낌을 위한 자간 설정 */
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ==========================================================================
+   [3. 배경 은은한 푸른빛 조명 (Ambient Light) 효과]
+   ========================================================================== */
+.ambient-light {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(110px); /* 빛이 은은하게 퍼지도록 흐림 처리 */
+    z-index: 0;
+    pointer-events: none; /* 마우스 클릭을 방해하지 않도록 설정 */
+}
+
+/* 왼쪽 상단의 시원한 푸른빛 조명 */
+.light-1 {
+    width: 480px;
+    height: 480px;
+    background: rgba(99, 149, 217, 0.22);
+    top: -120px;
+    left: -100px;
+}
+
+/* 오른쪽 하단의 깊은 바다빛 조명 */
+.light-2 {
+    width: 550px;
+    height: 550px;
+    background: rgba(36, 74, 128, 0.35);
+    bottom: -150px;
+    right: -120px;
+}
+
+/* ==========================================================================
+   [4. 전체 레이아웃 컨테이너 & 페이지 열림 Fade-In 애니메이션]
+   ========================================================================== */
+.container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 60px 24px 40px;
+    /* 페이지가 열릴 때 서서히 나타나는 애니메이션 */
+    animation: fadeInPage 1s ease-out forwards;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   [5. 상단 헤더 영역 (제목, 음악 아이콘, 소개 문구)]
+   ========================================================================== */
+.playlist-header {
+    text-align: center;
+    margin-bottom: 52px;
+    max-width: 700px;
+}
+
+/* 헤드폰 + 음파 아이콘 뱃지 */
+.music-icon-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    background: rgba(36, 74, 128, 0.45);
+    border: 1px solid rgba(197, 221, 248, 0.35);
+    color: var(--sky-blue);
+    box-shadow: 0 4px 16px rgba(16, 29, 61, 0.4);
+}
+
+.icon-headphone {
+    width: 20px;
+    height: 20px;
+}
+
+/* 움직이는 음파 애니메이션 */
+.sound-wave {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 16px;
+}
+
+.sound-wave i {
+    display: block;
+    width: 3px;
+    height: 100%;
+    background-color: var(--sky-blue);
+    border-radius: 2px;
+    animation: wavePulse 1.2s ease-in-out infinite;
+}
+
+.sound-wave i:nth-child(2) { animation-delay: 0.2s; height: 60%; }
+.sound-wave i:nth-child(3) { animation-delay: 0.4s; height: 90%; }
+.sound-wave i:nth-child(4) { animation-delay: 0.1s; height: 50%; }
+
+@keyframes wavePulse {
+    0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+    50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* 메인 타이틀 (h1) */
+.playlist-header h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--ice-blue);
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+    text-shadow: 0 4px 20px rgba(99, 149, 217, 0.35);
+}
+
+/* 상단 부제목/소개 문구 */
+.playlist-header .subtitle {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--muted-ice);
+    letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   [6. 플레이리스트 카드 그리드 (가로 3열 배치 및 여백)]
+   ========================================================================== */
+.playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3개의 카드를 가로로 균등 배치 */
+    gap: 32px; /* 카드 사이의 충분한 여백 */
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+/* ==========================================================================
+   [7. 개별 곡 카드 디자인 (Glassmorphism & 인터랙션)]
+   ========================================================================== */
+.card {
+    display: flex;
+    flex-direction: column;
+    /* 반투명한 딥 블루 + 유리 질감(backdrop-filter) */
+    background: rgba(36, 74, 128, 0.38);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 20px;
+    padding: 24px;
+    /* 은은한 하늘색 테두리 및 푸른빛 그림자 */
+    border: 1px solid rgba(197, 221, 248, 0.25);
+    box-shadow: 0 12px 32px rgba(8, 16, 36, 0.45), 0 0 18px rgba(99, 149, 217, 0.08);
+    /* 부드러운 호버 전환 효과 (0.4s) */
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+}
+
+/* 카드에 마우스를 올렸을 때의 확대 및 푸른빛 강조 효과 */
+.card:hover {
+    transform: scale(1.02);
+    background: rgba(36, 74, 128, 0.52);
+    border-color: rgba(197, 221, 248, 0.7);
+    box-shadow: 0 16px 40px rgba(8, 16, 36, 0.6), 0 0 28px rgba(99, 149, 217, 0.35);
+}
+
+/* ==========================================================================
+   [8. 썸네일 이미지 영역 (비율 및 크기 통일)]
+   ========================================================================== */
+.thumbnail-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 10; /* 모든 썸네일 비율을 동일하게 고정 (정사각형을 원하면 1 / 1로 수정) */
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid rgba(197, 221, 248, 0.2);
+    background-color: var(--deep-navy);
+}
+
+.thumbnail-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 이미지가 찌그러지지 않고 꽉 차게 표시 */
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .thumbnail-wrapper img {
+    transform: scale(1.04); /* 카드 호버 시 이미지도 미세하게 확대 */
+}
+
+/* ==========================================================================
+   [9. 카드 내부 텍스트 (곡명, 아티스트, 소개, 추천 이유)]
+   ========================================================================== */
+.card-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* 카드 높이가 달라도 버튼이 항상 맨 아래에 정렬되도록 설정 */
+}
+
+.track-number {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--sky-blue);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+}
+
+/* 곡명 스타일 */
+.song-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--ice-blue);
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+/* 아티스트명 스타일 (곡명과 크기·굵기 차별화) */
+.artist-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--sky-blue);
+}
+
+/* 구분선 */
+.divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(197, 221, 248, 0.45), rgba(197, 221, 248, 0.05));
+    margin: 16px 0;
+}
+
+/* 노래 소개 & 추천 이유 박스 */
+.description-box,
+.reason-box {
+    margin-bottom: 16px;
+}
+
+.description-box h3,
+.reason-box h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--sky-blue);
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+}
+
+/* 본문 텍스트 (배경과 충분한 대비로 가독성 확보) */
+.song-intro,
+.my-opinion {
+    font-size: 0.93rem;
+    font-weight: 400;
+    color: var(--ice-blue);
+    line-height: 1.65;
+    word-break: keep-all; /* 한글 단어가 어색하게 끊기지 않도록 설정 */
+}
+
+/* 추천 이유 영역은 은은한 박스 배경을 주어 포인트 부여 */
+.reason-box {
+    background: rgba(16, 29, 61, 0.45);
+    padding: 14px;
+    border-radius: 12px;
+    border-left: 3px solid var(--soft-blue);
+    margin-bottom: 22px;
+    flex-grow: 1;
+}
+
+/* ==========================================================================
+   [10. 유튜브 감상 버튼 및 호버 효과]
+   ========================================================================== */
+.youtube-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 18px;
+    margin-top: auto; /* 버튼을 카드 최하단에 고정 */
+    background-color: var(--soft-blue);
+    color: #0B142C; /* 밝은 버튼 배경 위 높은 가독성을 위한 짙은 네이비 글씨 */
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(99, 149, 217, 0.3);
+    transition: background-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.youtube-btn .play-icon {
+    font-size: 0.8rem;
+}
+
+/* 버튼에 마우스를 올리면 더 밝은 스카이 블루로 자연스럽게 변화 */
+.youtube-btn:hover {
+    background-color: var(--sky-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(197, 221, 248, 0.5);
+}
+
+/* ==========================================================================
+   [11. 하단 푸터 영역]
+   ========================================================================== */
+.playlist-footer {
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(197, 221, 248, 0.65);
+    padding-top: 10px;
+}
+
+/* ==========================================================================
+   [12. 반응형 웹 설정 (태블릿 및 모바일 화면 대응)]
+   ========================================================================== */
+/* 태블릿 크기 (화면 너비 992px 이하일 때 2열 배치) */
+@media (max-width: 992px) {
+    .playlist-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+/* 모바일 크기 (화면 너비 680px 이하일 때 1열 세로 배치) */
+@media (max-width: 680px) {
+    .container {
+        padding: 40px 18px 30px;
+    }
+
+    .playlist-header h1 {
+        font-size: 1.9rem;
+    }
+
+    .playlist-header .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .playlist-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 인생의 명곡 PLAYLIST</title>
+    <!-- 깔끔한 한글 웹폰트(Pretendard) 적용 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- 외부 스타일시트(style.css) 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 은은한 푸른빛 배경 조명 효과를 위한 요소 -->
+    <div class="ambient-light light-1"></div>
+    <div class="ambient-light light-2"></div>
+
+    <!-- 페이지 전체를 감싸는 컨테이너 -->
+    <div class="container">
+        
+        <!-- 1. 상단 헤더 영역: 플레이리스트 제목 및 소개 -->
+        <header class="playlist-header">
+            <div class="music-icon-badge" aria-hidden="true">
+                <!-- 헤드폰 & 음파 SVG 아이콘 -->
+                <svg class="icon-headphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                </svg>
+                <span class="sound-wave">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+            </div>
+
+            <h1>내 인생의 명곡 PLAYLIST</h1>
+
+            <!-- =========================================================================
+                 [수정 영역 1] 플레이리스트 상단 소개 문구를 아래 <p> 태그 안에 작성해 주세요.
+                 ========================================================================= -->
+            <p class="subtitle">
+                지치고 힘든 순간마다 다시 일어설 힘을 건네주는 나만의 세 가지 위로
+            </p>
+        </header>
+
+        <!-- 2. 메인 콘텐츠 영역: 3개의 곡 소개 섹션 -->
+        <main class="playlist-grid">
+
+            <!-- ==================== 첫 번째 곡 섹션 ==================== -->
+            <section class="card" aria-labelledby="song1-title">
+                <div class="thumbnail-wrapper">
+                    <!-- 같은 폴더(os_project) 내 song1.jpg 연결 -->
+                    <img src="song1.jpg" alt="갓세븐 - 딱 좋아 앨범 썸네일">
+                </div>
+
+                <div class="card-content">
+                    <div class="song-header">
+                        <span class="track-number">TRACK 01</span>
+                        <h2 id="song1-title" class="song-title">딱 좋아 (Just right)</h2>
+                        <p class="artist-name">GOT7 (갓세븐)</p>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="description-box">
+                        <h3>노래 소개</h3>
+                        <!-- =========================================================================
+                             [수정 영역 2-1] '딱 좋아'에 대한 간단한 노래 소개를 아래 <p> 태그 안에 입력해 주세요.
+                             ========================================================================= -->
+                        <p class="song-intro">
+
+있는 그대로의 자신을 사랑하라는 따뜻한 메시지를 담고 있으며, 자신감을 잃었을 때 긍정적인 에너지를 전해 주는 곡이다.                        </p>
+                    </div>
+
+                    <div class="reason-box">
+                        <h3>내가 이 노래를 추천하는 이유</h3>
+                        <!-- =========================================================================
+                             [수정 영역 2-2] 이 노래를 추천하는 나만의 이유와 이야기를 아래 <p> 태그 안에 입력해 주세요.
+                             ========================================================================= -->
+                        <p class="my-opinion">
+                            이곳에 내가 이 노래를 듣고 힘을 얻었던 경험이나 추천하는 이유를 자유롭게 작성하세요.
+                        </p>
+                    </div>
+
+                    <a href="https://www.youtube.com/watch?v=vrdk3IGcau8&list=RDvrdk3IGcau8&start_radio=1" target="_blank" rel="noopener noreferrer" class="youtube-btn">
+                        <span class="play-icon">▶</span> YouTube에서 감상하기
+                    </a>
+                </div>
+            </section>
+
+            <!-- ==================== 두 번째 곡 섹션 ==================== -->
+            <section class="card" aria-labelledby="song2-title">
+                <div class="thumbnail-wrapper">
+                    <!-- 같은 폴더(os_project) 내 song2.jpg 연결 -->
+                    <img src="song2.jpg" alt="엔하이픈 - Helium 앨범 썸네일">
+                </div>
+
+                <div class="card-content">
+                    <div class="song-header">
+                        <span class="track-number">TRACK 02</span>
+                        <h2 id="song2-title" class="song-title">Helium</h2>
+                        <p class="artist-name">ENHYPEN (엔하이픈)</p>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="description-box">
+                        <h3>노래 소개</h3>
+                        <!-- =========================================================================
+                             [수정 영역 3-1] 'Helium'에 대한 간단한 노래 소개를 아래 <p> 태그 안에 입력해 주세요.
+                             ========================================================================= -->
+                        <p class="song-intro">
+사랑에 빠져 공중에 떠오르는 듯한 설렘을 표현한 곡으로, 경쾌한 멜로디와 에너지 넘치는 리듬이 일상에 활력을 더해 준다.                        </p>
+                    </div>
+
+                    <div class="reason-box">
+                        <h3>내가 이 노래를 추천하는 이유</h3>
+                        <!-- =========================================================================
+                             [수정 영역 3-2] 이 노래를 추천하는 나만의 이유와 이야기를 아래 <p> 태그 안에 입력해 주세요.
+                             ========================================================================= -->
+                        <p class="my-opinion">
+무기력하고 지칠 때마다 엔하이픈의 'Helium'을 듣는다. 사랑에 빠져 공중에 붕 뜨는 듯한 설렘과 경쾌한 리듬 덕분에, 듣고 있으면 축 처진 기분이 단숨에 살아난다. 일상에 기분 좋은 활력이 필요할 때 가장 먼저 찾게 되는 곡이다.                        </p>
+                    </div>
+
+                    <a href="https://www.youtube.com/watch?v=WIiuW6R2wiE&list=RDWIiuW6R2wiE&start_radio=1" target="_blank" rel="noopener noreferrer" class="youtube-btn">
+                        <span class="play-icon">▶</span> YouTube에서 감상하기
+                    </a>
+                </div>
+            </section>
+
+            <!-- ==================== 세 번째 곡 섹션 ==================== -->
+            <section class="card" aria-labelledby="song3-title">
+                <div class="thumbnail-wrapper">
+                    <!-- 같은 폴더(os_project) 내 song3.jpg 연결 -->
+                    <img src="song3.jpg" alt="승민 - 급류 앨범 썸네일">
+                </div>
+
+                <div class="card-content">
+                    <div class="song-header">
+                        <span class="track-number">TRACK 03</span>
+                        <h2 id="song3-title" class="song-title">급류</h2>
+                        <p class="artist-name">승민 (Stray Kids)</p>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="description-box">
+                        <h3>노래 소개</h3>
+                        <!-- =========================================================================
+                             [수정 영역 4-1] '급류'에 대한 간단한 노래 소개를 아래 <p> 태그 안에 입력해 주세요.
+                             ========================================================================= -->
+                        <p class="song-intro">
+익숙한 세계를 벗어나 새로운 곳으로 나아가는 두려움과 용기를 담은 곡으로, 불안 속에서도 자신만의 흐름을 따라 나아갈 수 있도록 위로와 응원을 전한다.                        </p>
+                    </div>
+
+                    <div class="reason-box">
+                        <h3>내가 이 노래를 추천하는 이유</h3>
+                        <!-- =========================================================================
+                             [수정 영역 4-2] 이 노래를 추천하는 나만의 이유와 이야기를 아래 <p> 태그 안에 입력해 주세요.
+                             ========================================================================= -->
+                        <p class="my-opinion">
+                            이곳에 이 노래가 내 인생의 명곡인 이유와 개인적인 감상을 자유롭게 작성하세요.
+                        </p>
+                    </div>
+
+                    <a href="https://www.youtube.com/watch?v=sw1YLrdaUnA&list=RDsw1YLrdaUnA&start_radio=1" target="_blank" rel="noopener noreferrer" class="youtube-btn">
+                        <span class="play-icon">▶</span> YouTube에서 감상하기
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 3. 하단 푸터 영역 (최소한의 정보만 배치) -->
+        <footer class="playlist-footer">
+            <!-- =========================================================================
+                 [수정 영역 5] 필요시 학번이나 이름을 수정하세요. (원치 않으면 이 줄을 지워도 됩니다)
+                 ========================================================================= -->
+            <p>오픈소스개발과활용 프로젝트 &bull; My Life Playlist</p>
+        </footer>
+
+    </div>
+</body>
+</html>
